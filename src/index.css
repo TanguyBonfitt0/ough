@@ -1,189 +1,281 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette industrielle & chaîne de production OUGH */
-  --color-carbon: #111215;
-  --color-paper: #D6D3CB;
-  --color-kraft: #CCBFA9;
-  --color-offset: #F5F3EC;
+  /* Palette Architecturale Rooftop / Hangar Industriel Brut — OUGH */
+  --color-hangar: #0D0E11;
+  --color-hangar-deep: #08090B;
+  --color-hangar-panel: #14161A;
+  --color-hangar-elevated: #1B1E24;
+  --color-steel-line: #2B2F38;
+  --color-carbon: #0C0D10;
+  --color-paper: #14161A;
+  --color-bone: #EAE6DC;
+  --color-kraft: #C7B293;
+  --color-offset: #F3EFE6;
   --color-acid: #C6FF00;
-  --color-signal: #FF4500;
-  --color-concrete: #6E7278;
+  --color-signal: #FF4D00;
+  --color-sodium: #FF6A1A;
+  --color-gold: #E4B84D;
+  --color-concrete: #8A8F99;
 
   --font-display: "Clash Display", sans-serif;
   --font-sans: "Satoshi", sans-serif;
   --font-mono: "Space Mono", monospace;
 
-  --shadow-brutal: 4px 4px 0px 0px #111215;
-  --shadow-brutal-sm: 2px 2px 0px 0px #111215;
-  --shadow-brutal-lg: 8px 8px 0px 0px #111215;
+  --shadow-brutal: 5px 5px 0px 0px #050608;
+  --shadow-brutal-sm: 3px 3px 0px 0px #050608;
+  --shadow-brutal-lg: 10px 10px 0px 0px #050608;
   --shadow-brutal-acid: 4px 4px 0px 0px #C6FF00;
-  --shadow-brutal-signal: 4px 4px 0px 0px #FF4500;
-  --shadow-brutal-paper: 4px 4px 0px 0px #F5F3EC;
+  --shadow-brutal-signal: 4px 4px 0px 0px #FF4D00;
+  --shadow-brutal-paper: 4px 4px 0px 0px #EAE6DC;
+  --shadow-hangar-panel: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @layer base {
+  html {
+    background-color: #0D0E11;
+    color: #EAE6DC;
+  }
+
   body {
     font-family: var(--font-sans);
-    background-color: #D6D3CB;
-    color: #111215;
+    background-color: #0D0E11;
+    color: #EAE6DC;
     overflow-x: hidden;
   }
 }
 
-/* Fond général béton d'atelier */
+/* =========================================================
+   ARCHITECTURE HANGAR / ROOFTOP BÉTON BRUT
+   ========================================================= */
+
+/* Fond principal béton brut coulé (avec texture photographique + grille architecturale) */
+.bg-hangar-concrete {
+  background-color: #0E1013;
+  background-image:
+    linear-gradient(to right, rgba(234, 230, 220, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 230, 220, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(11, 12, 15, 0.72) 0%, rgba(13, 14, 17, 0.86) 55%, rgba(9, 10, 13, 0.94) 100%),
+    url('/textures/hangar-concrete-wall.png');
+  background-size: 64px 64px, 64px 64px, 100% 100%, 960px 540px;
+  background-position: top left, top left, center, top center;
+}
+
+/* Alias rétrocompatible */
 .bg-paper-grain {
-  background-color: #D6D3CB;
+  background-color: #0E1013;
   background-image:
-    radial-gradient(rgba(17, 18, 21, 0.08) 1px, transparent 0),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.04) 100%);
-  background-size: 16px 16px, 100% 100%;
+    linear-gradient(to right, rgba(234, 230, 220, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 230, 220, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(11, 12, 15, 0.72) 0%, rgba(13, 14, 17, 0.86) 55%, rgba(9, 10, 13, 0.94) 100%),
+    url('/textures/hangar-concrete-wall.png');
+  background-size: 64px 64px, 64px 64px, 100% 100%, 960px 540px;
 }
 
-/* Fond sombre poste d'usine */
+/* Hero Rooftop & Hangar Industriel au crépuscule + faisceau sodium */
+.bg-rooftop-hero {
+  background-color: #090A0D;
+  background-image:
+    linear-gradient(90deg, rgba(8, 9, 12, 0.92) 0%, rgba(10, 11, 14, 0.62) 48%, rgba(8, 9, 12, 0.52) 100%),
+    linear-gradient(180deg, rgba(8, 9, 12, 0.45) 0%, transparent 32%, rgba(9, 10, 13, 0.96) 100%),
+    url('/textures/rooftop-hangar-hero.png');
+  background-size: cover;
+  background-position: center 35%;
+}
+
+/* Chambre sombre d'inspection / établi métallique */
 .bg-carbon-grid {
-  background-color: #14161A;
+  background-color: #0A0B0E;
   background-image:
-    linear-gradient(to right, rgba(245, 243, 236, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 243, 236, 0.055) 1px, transparent 1px),
-    radial-gradient(circle at 50% 35%, #22252C 0%, #0E0F12 75%);
-  background-size: 40px 40px, 40px 40px, 100% 100%;
+    radial-gradient(circle at 50% 35%, rgba(255, 106, 26, 0.09) 0%, transparent 48%),
+    linear-gradient(to right, rgba(234, 230, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 230, 220, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 50% 40%, #191C22 0%, #08090C 78%);
+  background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100%;
 }
 
-/* Aluminium brossé brut (UI & plaques) */
+/* Panneau structural acier sombre riveté */
+.hangar-panel {
+  background-color: #131519;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(0, 0, 0, 0.12) 100%);
+  border: 1px solid rgba(234, 230, 220, 0.14);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Poutrelle IPN / Bandeau métal sombre */
+.steel-girder {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 2px,
+      rgba(0, 0, 0, 0.18) 2px,
+      rgba(0, 0, 0, 0.18) 4px
+    ),
+    linear-gradient(180deg, #1E2128 0%, #121418 50%, #0B0C0F 100%);
+}
+
+/* Micro-rayures signalétiques de chantier / rooftop (très raffinées) */
+.hazard-stripe-micro {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 77, 0, 0.85) 0px,
+    rgba(255, 77, 0, 0.85) 6px,
+    #101216 6px,
+    #101216 12px
+  );
+}
+
+/* Aluminium laminé brut (plaques signalétiques & boutons mécaniques) */
 .alu-brushed {
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.08) 0px,
-      rgba(255, 255, 255, 0.08) 1px,
-      rgba(0, 0, 0, 0.05) 1px,
-      rgba(0, 0, 0, 0.05) 2px
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 1px,
+      rgba(0, 0, 0, 0.06) 1px,
+      rgba(0, 0, 0, 0.06) 2px
     ),
     linear-gradient(
       135deg,
-      #b6bbc2 0%,
-      #e3e6ea 26%,
-      #9ba1a9 48%,
-      #d8dce1 72%,
-      #8b9199 100%
+      #aeb4bc 0%,
+      #e2e5ea 25%,
+      #90969f 50%,
+      #d7dbe0 74%,
+      #818790 100%
     );
 }
 
+/* Laiton / Or industriel brossé */
+.brass-brushed {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.09) 0px,
+      rgba(255, 255, 255, 0.09) 1px,
+      rgba(0, 0, 0, 0.07) 1px,
+      rgba(0, 0, 0, 0.07) 2px
+    ),
+    linear-gradient(135deg, #a77e28 0%, #f5d87e 30%, #b78d31 54%, #fae49c 78%, #8f6b1e 100%);
+}
+
 .woven-label {
-  background-color: #C9C6BE;
+  background-color: #1D2027;
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(17, 18, 21, 0.07) 0px,
-    rgba(17, 18, 21, 0.07) 1px,
+    rgba(234, 230, 220, 0.06) 0px,
+    rgba(234, 230, 220, 0.06) 1px,
     transparent 1px,
     transparent 3px
   );
 }
 
 /* =========================================================
-   SYSTÈME D'ÉVOLUTION USINE — LES 5 ÉTAPES DE FABRICATION
+   SYSTÈME D'ÉVOLUTION MATÉRIELLE — DU PRÉCAIRE AU LUXE 1/1
    ========================================================= */
 
-/* ÉTAPE 01 (COMMUN) : Carton Kraft brut recyclé non découpé + fibres */
+/* ÉTAPE 01 (COMMUN) : Carton Kraft précaire recyclé, fibres, plis, taches */
 .stage1-kraft {
-  background-color: #CEBFA8;
+  background-color: #BFA886;
   background-image:
-    radial-gradient(rgba(58, 46, 33, 0.14) 1px, transparent 0),
-    radial-gradient(rgba(255, 250, 240, 0.18) 1px, transparent 0),
-    repeating-linear-gradient(
-      -18deg,
-      rgba(68, 53, 36, 0.035) 0px,
-      rgba(68, 53, 36, 0.035) 2px,
-      transparent 2px,
-      transparent 7px
-    ),
-    linear-gradient(160deg, #D6C7B2 0%, #C6B69E 55%, #BCA98E 100%);
-  background-size: 11px 11px, 17px 17px, 100% 100%, 100% 100%;
-  background-position: 0 0, 5px 7px, 0 0, 0 0;
+    linear-gradient(165deg, rgba(214, 194, 165, 0.28) 0%, rgba(122, 98, 68, 0.25) 100%),
+    url('/textures/card-stage1-scrap.png');
+  background-size: cover;
+  background-position: center;
 }
 
-/* Trame risographie / épreuve presse sur l'image Étape 01 */
+/* Ruban adhésif de masquage / scotch d'atelier précaire */
+.stage1-masking-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(236, 223, 188, 0.82) 0%,
+    rgba(246, 237, 208, 0.92) 50%,
+    rgba(224, 208, 169, 0.84) 100%
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  clip-path: polygon(2% 0%, 98% 2%, 100% 35%, 97% 66%, 99% 100%, 1% 98%, 0% 62%, 3% 30%);
+}
+
+/* Trame risographie grossière sur l'image Étape 01 */
 .stage1-riso-grain {
-  background-image: radial-gradient(rgba(17, 18, 21, 0.22) 0.85px, transparent 0);
-  background-size: 4px 4px;
+  background-image: radial-gradient(rgba(28, 22, 16, 0.28) 0.9px, transparent 0);
+  background-size: 3.5px 3.5px;
 }
 
-/* ÉTAPE 02 (RARE) : Papier mat industriel propre (#F5F3EC) découpé net */
+/* ÉTAPE 02 (RARE) : Papier coton technique archival 400g */
 .stage2-offset-paper {
-  background-color: #F5F3EC;
-  background-image: radial-gradient(rgba(17, 18, 21, 0.035) 1px, transparent 0);
-  background-size: 14px 14px;
+  background-color: #F2EEE5;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0.03) 100%),
+    url('/textures/card-stage2-paper.png');
+  background-size: cover;
+  background-position: center;
 }
 
-/* ÉTAPE 03 (EPIQUE) : Acier anodisé sombre brossé (#181A1F) */
+/* ÉTAPE 03 (EPIQUE) : Acier laminé anodisé brossé froid */
 .stage3-anodized-steel {
-  background-color: #181A1F;
+  background-color: #181B22;
   background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
-      rgba(0, 0, 0, 0.08) 1px,
-      rgba(0, 0, 0, 0.08) 3px
-    ),
-    linear-gradient(145deg, #252830 0%, #16181D 48%, #20242C 100%);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(10, 12, 16, 0.45) 100%),
+    url('/textures/card-stage3-steel.png');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Vernis sélectif diagonal (balayage net au survol — Étape 03) */
 .stage3-spot-varnish {
   background: linear-gradient(
     115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.04) 36%,
-    rgba(255, 255, 255, 0.36) 47%,
-    rgba(196, 181, 253, 0.24) 51%,
-    rgba(255, 255, 255, 0.05) 56%,
-    transparent 72%
+    transparent 18%,
+    rgba(255, 255, 255, 0.05) 36%,
+    rgba(226, 232, 240, 0.42) 47%,
+    rgba(167, 139, 250, 0.28) 52%,
+    rgba(255, 255, 255, 0.05) 58%,
+    transparent 74%
   );
-  transform: translateX(-125%);
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-130%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .stage3-spot-varnish {
-  transform: translateX(125%);
+  transform: translateX(130%);
 }
 
-/* ÉTAPE 04 (LEGENDAIRE) : Châssis Carbone Prestige (#0E0F12) */
+/* ÉTAPE 04 (LEGENDAIRE) : Carbone Forgé Aérospatial + Or 24K */
 .stage4-carbon-weave {
-  background-color: #0E0F12;
+  background-color: #0D0E12;
   background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
-    linear-gradient(160deg, #16181D 0%, #0B0C0F 65%, #15181E 100%);
-  background-size: 8px 8px, 8px 8px, 100% 100%;
+    linear-gradient(155deg, rgba(228, 184, 77, 0.14) 0%, rgba(8, 9, 12, 0.38) 55%, rgba(198, 255, 0, 0.1) 100%),
+    url('/textures/card-stage4-carbon-gold.png');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Sticker holographique de sécurité CERTIFIED GRAIL */
 .stage4-holo-sticker {
   background: conic-gradient(
     from 45deg,
+    #e4b84d,
     #c6ff00,
     #38bdf8,
     #e879f9,
     #fde047,
-    #4ade80,
-    #818cf8,
-    #c6ff00
+    #e4b84d
   );
   animation: holoStickerShift 5s linear infinite;
 }
 
 @keyframes holoStickerShift {
   0% {
-    filter: hue-rotate(0deg) contrast(1.08);
+    filter: hue-rotate(0deg) contrast(1.12);
   }
   100% {
-    filter: hue-rotate(360deg) contrast(1.08);
+    filter: hue-rotate(360deg) contrast(1.12);
   }
 }
 
-/* ÉTAPE 05 (MYTHIQUE) : Bordure Chrome liquide / Or-Acide iridescente en continu */
+/* ÉTAPE 05 (MYTHIQUE) : Bordure Or Liquide / Chrome Iridescent 1/1 */
 @property --mythic-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -193,16 +285,17 @@
 .stage5-mythic-rim {
   background: conic-gradient(
     from var(--mythic-angle),
-    #C6FF00 0%,
-    #FDE047 16%,
-    #FFFFFF 28%,
-    #38BDF8 44%,
-    #E879F9 60%,
-    #FACC15 78%,
-    #FFFFFF 90%,
-    #C6FF00 100%
+    #FDE047 0%,
+    #D4AF37 14%,
+    #FFFFFF 26%,
+    #C6FF00 40%,
+    #38BDF8 54%,
+    #E879F9 68%,
+    #F59E0B 82%,
+    #FFF7D6 92%,
+    #FDE047 100%
   );
-  animation: mythicAngleSpin 4.5s linear infinite;
+  animation: mythicAngleSpin 5s linear infinite;
 }
 
 @keyframes mythicAngleSpin {
@@ -211,25 +304,30 @@
   }
 }
 
-/* Boîtier Slab Verre Gravé / Obsidienne (Étape 05) */
+/* Boîtier Slab Verre Gravé & Obsidienne veinée Or 24K (Étape 05) */
 .stage5-obsidian-slab {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(198, 255, 0, 0.14), transparent 58%),
-    linear-gradient(165deg, #16181F 0%, #090A0D 52%, #13151C 100%);
+  background-color: #07080B;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.2), transparent 55%),
+    linear-gradient(165deg, rgba(16, 18, 24, 0.55) 0%, rgba(6, 7, 10, 0.72) 55%, rgba(14, 15, 20, 0.62) 100%),
+    url('/textures/card-stage5-obsidian-gold.png');
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: center;
 }
 
-/* Reflet fluide permanent traversant le boîtier Mythique */
+/* Reflet liquide permanent traversant le boîtier Mythique */
 .stage5-liquid-sheen {
   background: linear-gradient(
     120deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.08) 38%,
-    rgba(253, 224, 71, 0.22) 48%,
-    rgba(198, 255, 0, 0.18) 53%,
-    transparent 74%
+    transparent 12%,
+    rgba(255, 255, 255, 0.1) 36%,
+    rgba(253, 224, 71, 0.28) 47%,
+    rgba(198, 255, 0, 0.2) 53%,
+    rgba(255, 255, 255, 0.08) 60%,
+    transparent 76%
   );
-  background-size: 220% 220%;
-  animation: liquidSweep 5.5s ease-in-out infinite;
+  background-size: 240% 240%;
+  animation: liquidSweep 5s ease-in-out infinite;
 }
 
 @keyframes liquidSweep {
@@ -241,9 +339,240 @@
   }
 }
 
-/* Utilitaires 3D pour retournement de cartes */
+/* =========================================================
+   VRAI MOTEUR HOLOGRAPHIQUE OPTIQUE (MULTI-COUCHES + PARALLAXE)
+   Piloté en temps réel par --mx, --my, --bg-x, --bg-y, --holo-o
+   ========================================================= */
+
+/* Géométrie biseautée industrielle pour fenêtres & châssis avancés */
+.clip-chamfer-art {
+  clip-path: polygon(
+    12px 0%,
+    calc(100% - 12px) 0%,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0% calc(100% - 12px),
+    0% 12px
+  );
+}
+
+.clip-chamfer-sm {
+  clip-path: polygon(
+    7px 0%,
+    calc(100% - 7px) 0%,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0% calc(100% - 7px),
+    0% 7px
+  );
+}
+
+/* ÉTAPE 03 (ÉPIQUE) : Réfracteur Titane & Chrome Brossé (Topps Chrome) */
+.holo-epic-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--holo-o, 0.35) * 0.72);
+  background-image:
+    url('/textures/holo-brushed-prism.png'),
+    repeating-linear-gradient(
+      118deg,
+      rgba(14, 21, 46, 0.7) 0%,
+      rgba(56, 189, 248, 0.85) 12%,
+      rgba(167, 139, 250, 0.9) 24%,
+      rgba(226, 232, 240, 0.95) 36%,
+      rgba(129, 140, 248, 0.85) 48%,
+      rgba(45, 212, 191, 0.78) 60%,
+      rgba(14, 21, 46, 0.7) 75%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.75) 5%,
+      rgba(148, 163, 184, 0.25) 45%,
+      rgba(0, 0, 0, 0.85) 95%
+    );
+  background-blend-mode: exclusion, color-dodge, normal;
+  background-size: 130% 130%, 260% 260%, 160% 160%;
+  background-position:
+    calc(50% + (var(--bg-x, 50%) - 50%) * -0.35) calc(50% + (var(--bg-y, 50%) - 50%) * -0.35),
+    var(--bg-x, 50%) var(--bg-y, 50%),
+    center;
+  filter: brightness(0.78) contrast(1.85) saturate(1.25);
+  transition: opacity 220ms ease-out;
+}
+
+/* ÉTAPE 04 (LÉGENDAIRE) : Prisme Guilloché Or 24K + Spectre Sunpillar */
+.holo-legendary-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--holo-o, 0.45) * 0.92);
+  background-image:
+    url('/textures/holo-guilloche-etched.png'),
+    repeating-linear-gradient(
+      125deg,
+      #ff3b5c 0%,
+      #ffb703 9%,
+      #fde047 18%,
+      #84ff00 27%,
+      #00e5ff 36%,
+      #3b82f6 45%,
+      #a855f7 54%,
+      #ec4899 63%,
+      #f59e0b 72%,
+      #fde047 81%,
+      #00e5ff 90%,
+      #ff3b5c 100%
+    ),
+    repeating-linear-gradient(
+      -52deg,
+      rgba(0, 0, 0, 0.55) 0px,
+      rgba(255, 255, 255, 0.28) 2px,
+      rgba(0, 0, 0, 0.55) 4px
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 245, 200, 0.95) 8%,
+      rgba(228, 184, 77, 0.5) 38%,
+      rgba(0, 0, 0, 0.9) 92%
+    );
+  background-blend-mode: exclusion, color-dodge, overlay, normal;
+  background-size: 118% 118%, 320% 320%, 100% 100%, 170% 170%;
+  background-position:
+    calc(50% + (var(--bg-x, 50%) - 50%) * -0.45) calc(50% + (var(--bg-y, 50%) - 50%) * -0.45),
+    var(--bg-x, 50%) var(--bg-y, 50%),
+    center,
+    center;
+  filter: brightness(0.74) contrast(2.2) saturate(1.45);
+  transition: opacity 200ms ease-out;
+}
+
+/* Couche 2 (Contre-parallaxe paillettes or / micro-prismes) */
+.holo-legendary-sparkle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--holo-o, 0.4) * 0.78);
+  background-image:
+    url('/textures/holo-cosmos-sparkle.png'),
+    linear-gradient(
+      135deg,
+      #f59e0b 0%,
+      #fde047 22%,
+      #c6ff00 44%,
+      #38bdf8 66%,
+      #e879f9 88%,
+      #f59e0b 100%
+    );
+  background-blend-mode: multiply;
+  background-size: 135% 135%, 260% 260%;
+  background-position:
+    calc(50% + (var(--bg-x, 50%) - 50%) * 0.42) calc(50% + (var(--bg-y, 50%) - 50%) * 0.42),
+    calc(100% - var(--bg-x, 50%)) calc(100% - var(--bg-y, 50%));
+  filter: brightness(1.05) contrast(1.8) saturate(1.5);
+}
+
+/* ÉTAPE 05 (MYTHIQUE 1/1) : Starlight Cosmos + Guilloché + Diffraction Spectrale Totale */
+.holo-mythic-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--holo-o, 0.55) * 0.98);
+  background-image:
+    url('/textures/holo-guilloche-etched.png'),
+    url('/textures/holo-brushed-prism.png'),
+    repeating-linear-gradient(
+      115deg,
+      #ff0055 0%,
+      #ff7b00 8%,
+      #ffe600 16%,
+      #aaff00 24%,
+      #00ffc8 32%,
+      #00b7ff 40%,
+      #5900ff 48%,
+      #d400ff 56%,
+      #ff008c 64%,
+      #ffd000 74%,
+      #00f0ff 86%,
+      #ff0055 100%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 1) 6%,
+      rgba(253, 224, 71, 0.6) 32%,
+      rgba(56, 189, 248, 0.25) 58%,
+      rgba(0, 0, 0, 0.88) 92%
+    );
+  background-blend-mode: exclusion, overlay, color-dodge, normal;
+  background-size: 115% 115%, 140% 140%, 340% 340%, 175% 175%;
+  background-position:
+    calc(50% + (var(--bg-x, 50%) - 50%) * -0.5) calc(50% + (var(--bg-y, 50%) - 50%) * -0.5),
+    calc(50% + (var(--bg-x, 50%) - 50%) * 0.35) calc(50% + (var(--bg-y, 50%) - 50%) * 0.35),
+    var(--bg-x, 50%) var(--bg-y, 50%),
+    center;
+  filter: brightness(0.76) contrast(2.35) saturate(1.65);
+  transition: opacity 200ms ease-out;
+}
+
+/* Couche Starlight Cosmos qui scintille par interférence inverse */
+.holo-mythic-cosmos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--holo-o, 0.5) * 0.95);
+  background-image:
+    url('/textures/holo-cosmos-sparkle.png'),
+    repeating-linear-gradient(
+      -38deg,
+      #fde047 0%,
+      #c6ff00 18%,
+      #38bdf8 36%,
+      #e879f9 54%,
+      #fb7185 72%,
+      #fde047 90%
+    );
+  background-blend-mode: multiply;
+  background-size: 120% 120%, 300% 300%;
+  background-position:
+    calc(50% + (var(--bg-x, 50%) - 50%) * 0.55) calc(50% + (var(--bg-y, 50%) - 50%) * 0.55),
+    calc(100% - var(--bg-x, 50%)) calc(100% - var(--bg-y, 50%));
+  filter: brightness(1.18) contrast(2.05) saturate(1.7);
+}
+
+/* Reflet spéculaire net vernis / verre saphir (suit exactement le spot lumineux 3D) */
+.holo-glare-sharp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: calc(var(--holo-o, 0.3) * 0.85);
+  background: radial-gradient(
+    farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.35) 18%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(0, 0, 0, 0.35) 95%
+  );
+}
+
+/* =========================================================
+   UTILITAIRES 3D MANIPULATION & PROFONDEUR PARALLAXE
+   ========================================================= */
 .perspective-1200 {
   perspective: 1200px;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
 }
 
 .preserve-3d {
@@ -271,9 +600,28 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 32s linear infinite;
+  animation: marqueeScroll 34s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Scrollbar industrielle sombre */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0B0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C3039;
+  border: 1px solid #0A0B0E;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4D00;
 }

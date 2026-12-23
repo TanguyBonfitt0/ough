@@ -7,19 +7,11 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
 import { CookieBanner } from './components/CookieBanner';
+import { OpenPack } from './pages/OpenPack';
 
-// Chargement à la demande (code splitting par route)
-const Home = lazy(() =>
-  import('./pages/Home').then((m) => ({ default: m.Home }))
-);
-const OpenPack = lazy(() =>
-  import('./pages/OpenPack').then((m) => ({ default: m.OpenPack }))
-);
+// Chargement à la demande pour les vues secondaires
 const Collection = lazy(() =>
   import('./pages/Collection').then((m) => ({ default: m.Collection }))
-);
-const Catalog = lazy(() =>
-  import('./pages/Catalog').then((m) => ({ default: m.Catalog }))
 );
 const PrivacyCenter = lazy(() =>
   import('./pages/PrivacyCenter').then((m) => ({ default: m.PrivacyCenter }))
@@ -27,9 +19,9 @@ const PrivacyCenter = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-paper-grain px-4">
-      <div className="border-2 border-carbon bg-[#DFDDD6] px-6 py-4 font-mono text-xs font-bold text-carbon uppercase shadow-brutal-sm">
-        CHARGEMENT DU MODULE...
+    <div className="flex min-h-[60vh] items-center justify-center bg-hangar-concrete px-4">
+      <div className="border border-white/15 bg-[#111318] px-5 py-3 font-mono text-[11px] font-bold tracking-widest text-[#EAE6DC] uppercase">
+        CHARGEMENT...
       </div>
     </div>
   );
@@ -39,17 +31,14 @@ function AppRoutes() {
   const { path } = useRouter();
 
   switch (path) {
-    case '/open':
-      return <OpenPack />;
     case '/collection':
       return <Collection />;
-    case '/catalog':
-      return <Catalog />;
     case '/privacy':
       return <PrivacyCenter />;
+    case '/open':
     case '/':
     default:
-      return <Home />;
+      return <OpenPack />;
   }
 }
 
@@ -59,7 +48,7 @@ export default function App() {
       <ConsentProvider>
         <RouterProvider>
           <AuthProvider>
-            <div className="flex min-h-screen flex-col bg-paper text-carbon">
+            <div className="flex min-h-screen flex-col bg-hangar text-bone">
               <Navbar />
               <main className="flex-1">
                 <Suspense fallback={<RouteFallback />}>

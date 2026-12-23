@@ -2,7 +2,7 @@ interface HypeStarProps {
   className?: string;
 }
 
-/** Mire de calibrage / rivet usiné (remplace les étoiles décoratives) */
+/** Mire de calibrage / rivet usiné (architecture industrielle) */
 export function HypeStar({ className = 'h-4 w-4' }: HypeStarProps) {
   return (
     <svg
@@ -46,9 +46,9 @@ interface OughLogoProps {
   showSubtitle?: boolean;
 }
 
-/** Plaque signalétique rivée en aluminium brut poinçonné */
+/** Plaque signalétique rivée en aluminium brut poinçonné (style hangar / rooftop) */
 export function OughLogo({
-  variant = 'dark',
+  variant = 'light',
   size = 'md',
   showSubtitle = false,
 }: OughLogoProps) {
@@ -56,57 +56,57 @@ export function OughLogo({
 
   const sizeClasses = {
     sm: 'text-xl sm:text-2xl px-2.5 py-1',
-    md: 'text-2xl sm:text-3xl px-3 py-1.5',
+    md: 'text-2xl sm:text-3xl px-3.5 py-1.5',
     lg: 'text-4xl sm:text-5xl px-4 py-2',
   }[size];
 
   return (
     <div className="inline-flex flex-col select-none">
-      <div className="inline-flex items-stretch border-2 border-carbon shadow-brutal-sm">
+      <div className="inline-flex items-stretch border border-white/25 shadow-[3px_3px_0px_#050608]">
         {/* Plaque aluminium poinçonnée */}
         <div
-          className={`alu-brushed relative inline-flex items-center gap-2 font-display font-bold tracking-tight text-carbon uppercase ${sizeClasses}`}
+          className={`alu-brushed relative inline-flex items-center gap-2 font-display font-bold tracking-tight text-[#0B0C0E] uppercase ${sizeClasses}`}
         >
           {/* 4 micro-rivets d'angle */}
-          <span className="absolute top-1 left-1 h-1 w-1 rounded-full bg-carbon/60" />
-          <span className="absolute top-1 right-1 h-1 w-1 rounded-full bg-carbon/60" />
-          <span className="absolute bottom-1 left-1 h-1 w-1 rounded-full bg-carbon/60" />
-          <span className="absolute right-1 bottom-1 h-1 w-1 rounded-full bg-carbon/60" />
+          <span className="absolute top-1 left-1 h-1 w-1 rounded-full bg-black/65" />
+          <span className="absolute top-1 right-1 h-1 w-1 rounded-full bg-black/65" />
+          <span className="absolute bottom-1 left-1 h-1 w-1 rounded-full bg-black/65" />
+          <span className="absolute right-1 bottom-1 h-1 w-1 rounded-full bg-black/65" />
 
           <span>OUGH</span>
         </div>
 
-        {/* Cartouche matricule d'usine */}
+        {/* Cartouche matricule hangar */}
         <div
-          className={`flex flex-col justify-center border-l-2 border-carbon px-2 font-mono text-[9px] leading-tight font-bold uppercase ${
+          className={`flex flex-col justify-center border-l border-black/80 px-2 font-mono text-[9px] leading-tight font-bold uppercase ${
             isLight
-              ? 'bg-[#22252A] text-[#D6D3CB]'
-              : 'bg-carbon text-[#D6D3CB]'
+              ? 'bg-[#121419] text-[#EAE6DC]'
+              : 'bg-[#0B0C0F] text-[#EAE6DC]'
           }`}
         >
-          <span>IND.01</span>
-          <span className="text-concrete">BRUT</span>
+          <span className="text-[#FF4D00]">HGR.04</span>
+          <span className="text-concrete">ED.305</span>
         </div>
       </div>
 
       {showSubtitle && (
         <span
           className={`mt-1.5 font-mono text-[10px] font-bold tracking-widest uppercase ${
-            isLight ? 'text-concrete' : 'text-carbon/70'
+            isLight ? 'text-concrete' : 'text-[#8A8F99]'
           }`}
         >
-          CONDITIONNEMENT BRUT // MATIÈRE PREMIÈRE NON IMPRIMÉE
+          ROOFTOP LAB // DU CARTON BRUT AU MONOLITHE 1/1
         </span>
       )}
     </div>
   );
 }
 
-/** Tampon technique de contrôle qualité d'usine (monochrome gravé) */
+/** Tampon technique de contrôle qualité d'usine */
 export function CertifiedStamp({
   className = 'h-28 w-28',
   spin = false,
-  light = false,
+  light = true,
 }: {
   className?: string;
   spin?: boolean;
@@ -120,7 +120,7 @@ export function CertifiedStamp({
         viewBox="0 0 140 140"
         className={`h-full w-full ${
           spin ? 'animate-[spin_36s_linear_infinite]' : ''
-        } ${light ? 'text-[#B8BCC2]' : 'text-carbon'}`}
+        } ${light ? 'text-[#B8BCC2]' : 'text-[#111215]'}`}
       >
         <defs>
           <path
@@ -133,7 +133,7 @@ export function CertifiedStamp({
           cx="70"
           cy="70"
           r="63"
-          fill={light ? '#16181B' : '#D6D3CB'}
+          fill={light ? '#111317' : '#D6D3CB'}
           stroke="currentColor"
           strokeWidth="2"
         />
@@ -163,7 +163,7 @@ export function CertifiedStamp({
           letterSpacing="2.0"
         >
           <textPath href="#ough-factory-circle" startOffset="0%">
-            CONTROLE USINE • SACHET ALU BRUT • LOT 01 •
+            HANGAR 04 • CONTROLE QUALITE • LOT 01 •
           </textPath>
         </text>
       </svg>
@@ -171,11 +171,13 @@ export function CertifiedStamp({
       <div
         className={`absolute flex h-12 w-12 flex-col items-center justify-center border ${
           light
-            ? 'border-[#B8BCC2]/50 bg-[#22252A] text-[#D6D3CB]'
-            : 'border-carbon bg-carbon text-[#D6D3CB]'
+            ? 'border-white/25 bg-[#191C22] text-[#EAE6DC]'
+            : 'border-carbon bg-carbon text-[#EAE6DC]'
         }`}
       >
-        <span className="font-mono text-[9px] leading-none font-bold">AL</span>
+        <span className="font-mono text-[9px] leading-none font-bold text-[#FF4D00]">
+          AL
+        </span>
         <span className="mt-0.5 font-mono text-[8px] leading-none text-concrete">
           120µ
         </span>
@@ -184,43 +186,43 @@ export function CertifiedStamp({
   );
 }
 
-/** Plaque signalétique métal rivée (caractéristiques physiques) */
+/** Plaque signalétique métal rivée (caractéristiques physiques hangar) */
 export function WorldwideStamp({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`alu-brushed inline-flex flex-col justify-between border-2 border-carbon px-3.5 py-2.5 font-mono text-carbon shadow-brutal-sm select-none ${className}`}
+      className={`alu-brushed inline-flex flex-col justify-between border-2 border-[#08090B] px-3.5 py-2.5 font-mono text-[#0B0C0E] shadow-brutal-sm select-none ${className}`}
     >
-      <div className="flex items-center justify-between gap-4 border-b border-carbon/40 pb-1 text-[9px] font-bold uppercase">
-        <span>SPEC // EMBALLAGE</span>
-        <span>N°01</span>
+      <div className="flex items-center justify-between gap-4 border-b border-black/35 pb-1 text-[9px] font-bold uppercase">
+        <span>SPEC // HANGAR 04</span>
+        <span>N°305</span>
       </div>
       <div className="my-1.5 text-xs font-bold tracking-wider uppercase">
-        ALUMINIUM LAMINÉ
+        ALUMINIUM LAMINÉ 120µm
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-carbon/40 pt-1 text-[9px] font-bold uppercase">
-        <span>TARE: 22G</span>
-        <span>ÉTAT: VIERGE</span>
+      <div className="flex items-center justify-between gap-3 border-t border-black/35 pt-1 text-[9px] font-bold uppercase">
+        <span>ROOFTOP DECK</span>
+        <span>5 MATIÈRES 3D</span>
       </div>
     </div>
   );
 }
 
-/** Plaquettes de marquage industriel brut (sans couleur flashy) */
-export function MicroStampsRow({ dark = false }: { dark?: boolean }) {
+/** Plaquettes de marquage industriel brut */
+export function MicroStampsRow({ dark = true }: { dark?: boolean }) {
   const cellStyle = dark
-    ? 'border-[#6E7278]/60 bg-[#1E2024] text-[#D6D3CB]'
-    : 'border-carbon bg-[#C9C6BE] text-carbon';
+    ? 'border-white/15 bg-[#121419]/90 text-[#EAE6DC]'
+    : 'border-white/20 bg-[#1B1E24] text-[#EAE6DC]';
 
   return (
-    <div className="flex flex-wrap items-center gap-0 border border-carbon font-mono text-[10px] font-bold uppercase select-none">
+    <div className="inline-flex flex-wrap items-center gap-0 border border-white/15 font-mono text-[10px] font-bold uppercase select-none">
       <div className={`border-r px-3 py-1.5 ${cellStyle}`}>
-        LOT <span className="opacity-70">// 01-BRUT</span>
+        SECTEUR <span className="text-[#FF4D00]">// HANGAR 04</span>
       </div>
       <div className={`border-r px-3 py-1.5 ${cellStyle}`}>
-        MAT <span className="opacity-70">// ALU 99.7%</span>
+        MAT <span className="text-concrete">// KRAFT → OBSIDIENNE</span>
       </div>
       <div className={`px-3 py-1.5 ${cellStyle}`}>
-        FINITION <span className="opacity-70">// NON PERSONNALISÉ</span>
+        RENDU <span className="text-[#C6FF00]">// 3D MANIPULABLE</span>
       </div>
     </div>
   );

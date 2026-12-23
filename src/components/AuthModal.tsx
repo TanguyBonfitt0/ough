@@ -153,13 +153,14 @@ export function AuthModal() {
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative my-auto w-full max-w-md border-2 border-carbon bg-[#D6D3CB] text-carbon shadow-brutal-lg"
+            className="relative my-auto w-full max-w-md border border-white/20 bg-[#111317] text-[#EAE6DC] shadow-[0_28px_80px_rgba(0,0,0,0.9)]"
           >
-            <div className="flex items-center justify-between border-b-2 border-carbon bg-[#16181B] px-5 py-3.5 text-[#D6D3CB]">
+            <div className="hazard-stripe-micro h-1.5 w-full" />
+            <div className="flex items-center justify-between border-b border-white/15 bg-[#0A0B0E] px-5 py-3.5 text-[#EAE6DC]">
               <div className="flex items-center gap-2.5">
                 <OughLogo variant="light" size="sm" />
-                <span className="border border-concrete/50 bg-[#23262B] px-2 py-0.5 font-mono text-[10px] font-bold text-[#B8BCC2] uppercase">
-                  ACCÈS SÉCURISÉ
+                <span className="border border-white/20 bg-[#171A21] px-2 py-0.5 font-mono text-[10px] font-bold text-[#FF6A1A] uppercase">
+                  ACCÈS HANGAR
                 </span>
               </div>
 
@@ -167,7 +168,7 @@ export function AuthModal() {
                 type="button"
                 onClick={closeAuthModal}
                 aria-label="Fermer le terminal"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-concrete/40 bg-[#23262B] text-[#D6D3CB] transition-colors hover:bg-signal hover:text-white"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/20 bg-[#171A21] text-[#EAE6DC] transition-colors hover:border-[#FF4D00] hover:bg-[#FF4D00] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -175,21 +176,21 @@ export function AuthModal() {
 
             <div className="p-6">
               {authModalReason && (
-                <div className="mb-5 flex items-start gap-2.5 border-2 border-carbon bg-[#C6C3BA] p-3">
-                  <HypeStar className="mt-0.5 h-4 w-4 shrink-0 text-carbon" />
-                  <p className="font-mono text-xs font-bold leading-relaxed text-carbon">
+                <div className="mb-5 flex items-start gap-2.5 border border-[#FF4D00]/40 bg-[#FF4D00]/10 p-3">
+                  <HypeStar className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4D00]" />
+                  <p className="font-mono text-xs font-bold leading-relaxed text-[#EAE6DC]">
                     {authModalReason}
                   </p>
                 </div>
               )}
 
-              <div className="mb-5 grid grid-cols-2 border-2 border-carbon bg-[#16181B]">
+              <div className="mb-5 grid grid-cols-2 border border-white/15 bg-[#0A0B0E]">
                 <button
                   type="button"
                   onClick={() => switchMode('signin')}
                   className={`cursor-pointer py-2.5 font-mono text-xs font-bold uppercase transition-colors ${
                     mode === 'signin'
-                      ? 'alu-brushed text-carbon'
+                      ? 'alu-brushed text-[#0B0C0E]'
                       : 'text-[#B8BCC2] hover:text-white'
                   }`}
                 >
@@ -198,9 +199,9 @@ export function AuthModal() {
                 <button
                   type="button"
                   onClick={() => switchMode('signup')}
-                  className={`cursor-pointer border-l-2 border-carbon py-2.5 font-mono text-xs font-bold uppercase transition-colors ${
+                  className={`cursor-pointer border-l border-white/15 py-2.5 font-mono text-xs font-bold uppercase transition-colors ${
                     mode === 'signup'
-                      ? 'alu-brushed text-carbon'
+                      ? 'alu-brushed text-[#0B0C0E]'
                       : 'text-[#B8BCC2] hover:text-white'
                   }`}
                 >
@@ -209,14 +210,14 @@ export function AuthModal() {
               </div>
 
               <div className="mb-4">
-                <h2 className="font-display text-2xl font-bold tracking-tight uppercase">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-white uppercase">
                   {mode === 'signin'
                     ? 'Identification Opérateur'
                     : 'Création de Compte Sécurisé'}
                 </h2>
                 <p className="mt-1 font-mono text-xs text-concrete">
                   {mode === 'signin'
-                    ? 'Accède au poste de déscellage et à ta collection RLS.'
+                    ? 'Accède au poste de déscellage et à ton coffre RLS.'
                     : 'Collecte minimale (email uniquement) — zéro partage tiers.'}
                 </p>
               </div>
@@ -257,7 +258,7 @@ export function AuthModal() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="operateur@ough-usine.ind"
-                      className="w-full border-2 border-carbon bg-[#E4E2DC] py-2.5 pr-3 pl-10 font-mono text-sm text-carbon placeholder:text-concrete/70 focus:bg-white focus:outline-none"
+                      className="w-full border border-white/20 bg-[#0B0C10] py-2.5 pr-3 pl-10 font-mono text-sm text-white placeholder:text-concrete/70 focus:border-[#FF4D00] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -282,7 +283,7 @@ export function AuthModal() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••••"
-                      className="w-full border-2 border-carbon bg-[#E4E2DC] py-2.5 pr-10 pl-10 font-mono text-sm text-carbon placeholder:text-concrete/70 focus:bg-white focus:outline-none"
+                      className="w-full border border-white/20 bg-[#0B0C10] py-2.5 pr-10 pl-10 font-mono text-sm text-white placeholder:text-concrete/70 focus:border-[#FF4D00] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -292,7 +293,7 @@ export function AuthModal() {
                           ? 'Masquer le mot de passe'
                           : 'Afficher le mot de passe'
                       }
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-concrete hover:text-carbon"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-concrete hover:text-white"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -334,19 +335,19 @@ export function AuthModal() {
 
                 {/* Case de consentement RGPD explicite à l'inscription (Art. 7 & 13 RGPD) */}
                 {mode === 'signup' && (
-                  <label className="flex cursor-pointer items-start gap-2.5 border border-carbon/40 bg-[#E4E2DC] p-3">
+                  <label className="flex cursor-pointer items-start gap-2.5 border border-white/15 bg-[#0B0C10] p-3">
                     <input
                       type="checkbox"
                       checked={rgpdAccepted}
                       onChange={(e) => setRgpdAccepted(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#141517]"
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#FF4D00]"
                     />
-                    <span className="font-mono text-[10px] leading-relaxed text-carbon">
+                    <span className="font-mono text-[10px] leading-relaxed text-[#C8C4BA]">
                       J’ai pris connaissance de la{' '}
                       <Link
                         to="/privacy"
                         onClick={closeAuthModal}
-                        className="font-bold underline"
+                        className="font-bold text-white underline"
                       >
                         Politique de Confidentialité (RGPD)
                       </Link>{' '}
@@ -359,7 +360,7 @@ export function AuthModal() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="alu-brushed flex w-full cursor-pointer items-center justify-center gap-2 border-2 border-carbon px-4 py-3 font-mono text-sm font-bold tracking-wider text-carbon uppercase shadow-brutal transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="alu-brushed flex w-full cursor-pointer items-center justify-center gap-2 border border-black px-4 py-3 font-mono text-sm font-bold tracking-wider text-[#0B0C0E] uppercase shadow-brutal transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>
@@ -374,15 +375,15 @@ export function AuthModal() {
                 </button>
               </form>
 
-              <div className="mt-5 flex items-center justify-between border-t border-carbon/25 pt-3 font-mono text-[10px] text-concrete uppercase">
+              <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-3 font-mono text-[10px] text-concrete uppercase">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-carbon" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#C6FF00]" />
                   TLS 1.3 • RLS • RGPD
                 </span>
                 <Link
                   to="/privacy"
                   onClick={closeAuthModal}
-                  className="underline hover:text-carbon"
+                  className="underline hover:text-white"
                 >
                   MES DROITS
                 </Link>

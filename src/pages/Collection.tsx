@@ -260,36 +260,36 @@ export function Collection() {
 
   if (!authLoading && !user) {
     return (
-      <div className="min-h-[calc(100vh-68px)] bg-paper-grain px-4 py-16">
-        <div className="mx-auto max-w-xl border-2 border-carbon bg-[#DFDDD6] p-8 text-center shadow-brutal-lg">
-          <div className="alu-brushed mx-auto mb-4 flex h-14 w-14 items-center justify-center border-2 border-carbon text-carbon">
+      <div className="min-h-[calc(100vh-68px)] bg-hangar-concrete px-4 py-16 text-[#EAE6DC]">
+        <div className="hangar-panel mx-auto max-w-xl p-8 text-center">
+          <div className="alu-brushed mx-auto mb-4 flex h-14 w-14 items-center justify-center border border-black text-[#0B0C0E]">
             <Lock className="h-7 w-7" />
           </div>
-          <span className="border border-carbon bg-carbon px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#D6D3CB] uppercase">
-            STOCK PERSONNEL // ACCÈS RESTREINT RLS
+          <span className="border border-white/15 bg-[#0A0B0E] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FF6A1A] uppercase">
+            COFFRE PERSONNEL // ACCÈS RESTREINT RLS
           </span>
-          <h1 className="mt-3 font-display text-3xl font-bold uppercase sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-bold text-white uppercase sm:text-4xl">
             ENTREPÔT VERROUILLÉ
           </h1>
           <p className="mt-2 font-mono text-xs text-concrete">
-            Identifie-toi pour consulter tes cartes tirées, leurs numéros de
-            série et ton avancement sur les 500 cartes.
+            Identifie-toi pour consulter tes cartes tirées, les manipuler en 3D
+            et suivre ton avancement sur les 500 références.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() =>
-                openAuthModal('Identifie-toi pour ouvrir ton inventaire.')
+                openAuthModal('Identifie-toi pour ouvrir ton coffre.')
               }
-              className="alu-brushed cursor-pointer border-2 border-carbon px-6 py-3 font-mono text-xs font-bold text-carbon uppercase shadow-brutal-sm"
+              className="alu-brushed cursor-pointer border border-black px-6 py-3 font-mono text-xs font-bold text-[#0B0C0E] uppercase shadow-brutal-sm"
             >
               [ Identification Opérateur ]
             </button>
             <Link
-              to="/catalog"
-              className="border-2 border-carbon bg-[#CECBC2] px-5 py-3 font-mono text-xs font-bold text-carbon uppercase hover:bg-[#C2BFB6]"
+              to="/"
+              className="border border-white/20 bg-[#1B1F27] px-5 py-3 font-mono text-xs font-bold text-[#EAE6DC] uppercase hover:border-[#FF4D00] hover:text-white"
             >
-              Consulter les 500 cartes
+              Ouvrir un sachet
             </Link>
           </div>
         </div>
@@ -298,24 +298,44 @@ export function Collection() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-68px)] bg-paper-grain py-10">
+    <div className="min-h-[calc(100vh-68px)] bg-hangar-concrete py-10 text-[#EAE6DC]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b-2 border-carbon pb-6 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-white/15 pb-6 md:flex-row md:items-end">
           <div>
-            <div className="mb-2 inline-flex items-center gap-1.5 border border-carbon bg-carbon px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#D6D3CB] uppercase">
-              <Layers className="h-3.5 w-3.5" />
-              ENTREPÔT // EDITION 305
+            <div className="mb-2 inline-flex items-center gap-1.5 border border-white/15 bg-[#14171D] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#EAE6DC] uppercase">
+              <Layers className="h-3.5 w-3.5 text-[#FF4D00]" />
+              COFFRE HANGAR 04 // EDITION 305
             </div>
-            <h1 className="font-display text-4xl font-bold tracking-tight uppercase sm:text-5xl">
-              MA COLLECTION HUGO
-            </h1>
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h1 className="font-display text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl">
+                MA COLLECTION
+              </h1>
+              <span className="border border-white/20 bg-[#12141A] px-3 py-1 font-mono text-xl font-bold tracking-tight text-white sm:text-2xl">
+                <span className="text-[#C6FF00]">{stats.unique}</span>
+                <span className="text-concrete">/500</span>
+              </span>
+            </div>
+            {/* Barre de progression sur 500 cartes */}
+            <div className="mt-3 flex max-w-md items-center gap-3">
+              <div className="h-2 flex-1 overflow-hidden border border-white/15 bg-[#090A0D]">
+                <div
+                  style={{
+                    width: `${Math.min(100, Math.round((stats.unique / 500) * 100))}%`,
+                  }}
+                  className="h-full bg-gradient-to-r from-[#FF4D00] via-[#E4B84D] to-[#C6FF00] transition-all duration-500"
+                />
+              </div>
+              <span className="font-mono text-[10px] font-bold text-concrete uppercase">
+                {Math.round((stats.unique / 500) * 100)}%
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={triggerSync}
-              className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-carbon bg-[#DFDDD6] px-3 py-2 font-mono text-xs font-bold uppercase hover:bg-[#CECBC2]"
+              className="inline-flex cursor-pointer items-center gap-1.5 border border-white/20 bg-[#14171D] px-3 py-2 font-mono text-xs font-bold text-[#EAE6DC] uppercase hover:border-[#FF4D00] hover:text-white"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -324,8 +344,8 @@ export function Collection() {
             </button>
 
             <Link
-              to="/open"
-              className="alu-brushed inline-flex items-center gap-2 border-2 border-carbon px-4 py-2 font-mono text-xs font-bold text-carbon uppercase shadow-brutal-sm"
+              to="/"
+              className="alu-brushed inline-flex items-center gap-2 border border-black px-4 py-2 font-mono text-xs font-bold text-[#0B0C0E] uppercase shadow-brutal-sm"
             >
               <PackageOpen className="h-4 w-4" />
               Ouvrir un sachet
@@ -334,26 +354,26 @@ export function Collection() {
         </div>
 
         {/* KPIs sur les 5 raretés */}
-        <div className="mb-8 grid grid-cols-2 border-2 border-carbon bg-[#DFDDD6] shadow-brutal-sm lg:grid-cols-5">
-          <div className="border-r-2 border-b-2 border-carbon p-4 lg:border-b-0">
+        <div className="mb-8 grid grid-cols-2 border border-white/15 bg-[#12141A] shadow-brutal-sm lg:grid-cols-5">
+          <div className="border-r border-b border-white/15 p-4 lg:border-b-0">
             <div className="font-mono text-[10px] font-bold text-concrete uppercase">
               TOTAL CARTES
             </div>
-            <div className="mt-1 font-display text-3xl font-bold text-carbon">
+            <div className="mt-1 font-display text-3xl font-bold text-white">
               {stats.total}
             </div>
           </div>
 
-          <div className="border-b-2 border-carbon p-4 lg:border-r-2 lg:border-b-0">
+          <div className="border-b border-white/15 p-4 lg:border-r lg:border-b-0">
             <div className="font-mono text-[10px] font-bold text-concrete uppercase">
               UNIQUES (/ 500)
             </div>
-            <div className="mt-1 font-display text-3xl font-bold text-carbon">
+            <div className="mt-1 font-display text-3xl font-bold text-white">
               {stats.unique}
             </div>
           </div>
 
-          <div className="stage5-mythic-rim border-r-2 border-b-2 border-carbon p-4 text-[#111215] lg:border-b-0">
+          <div className="stage5-mythic-rim border-r border-b border-black p-4 text-[#0B0C0E] lg:border-b-0">
             <div className="font-mono text-[10px] font-bold uppercase">
               05 MYTHIQUES (/ {RARITY_TOTALS.MYTHIQUE})
             </div>
@@ -362,7 +382,7 @@ export function Collection() {
             </div>
           </div>
 
-          <div className="border-b-2 border-carbon bg-[#C6FF00] p-4 text-[#111215] lg:border-r-2 lg:border-b-0">
+          <div className="brass-brushed border-b border-black p-4 text-[#0B0C0E] lg:border-r lg:border-b-0">
             <div className="font-mono text-[10px] font-bold uppercase">
               04 LÉGENDAIRES (/ {RARITY_TOTALS.LEGENDAIRE})
             </div>
@@ -382,7 +402,7 @@ export function Collection() {
         </div>
 
         {/* Barre de filtres */}
-        <div className="mb-8 space-y-4 border-2 border-carbon bg-[#DFDDD6] p-4 shadow-brutal">
+        <div className="hangar-panel mb-8 space-y-4 p-4">
           <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-concrete" />
@@ -394,7 +414,7 @@ export function Collection() {
                   setPage(1);
                 }}
                 placeholder="Rechercher un Hugo, un tag, un préfixe (M01) ou un #mint..."
-                className="w-full border-2 border-carbon bg-[#EAE8E2] py-2 pr-9 pl-9 font-mono text-xs text-carbon placeholder:text-concrete focus:bg-white focus:outline-none"
+                className="w-full border border-white/20 bg-[#0B0C10] py-2.5 pr-9 pl-9 font-mono text-xs text-white placeholder:text-concrete focus:border-[#FF4D00] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -404,7 +424,7 @@ export function Collection() {
                     setPage(1);
                   }}
                   aria-label="Effacer"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-concrete hover:text-carbon"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-concrete hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -412,7 +432,7 @@ export function Collection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex border-2 border-carbon bg-[#16181B]">
+              <div className="inline-flex border border-white/20 bg-[#0B0C10]">
                 <button
                   type="button"
                   onClick={() => {
@@ -420,9 +440,9 @@ export function Collection() {
                     setOptionalPref('collection_view', 'grouped');
                     setPage(1);
                   }}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase ${
+                  className={`inline-flex cursor-pointer items-center gap-1.5 px-3 py-2 font-mono text-[11px] font-bold uppercase ${
                     viewMode === 'grouped'
-                      ? 'alu-brushed text-carbon'
+                      ? 'alu-brushed text-[#0B0C0E]'
                       : 'text-[#B8BCC2] hover:text-white'
                   }`}
                 >
@@ -436,9 +456,9 @@ export function Collection() {
                     setOptionalPref('collection_view', 'individual');
                     setPage(1);
                   }}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 border-l-2 border-carbon px-3 py-1.5 font-mono text-[11px] font-bold uppercase ${
+                  className={`inline-flex cursor-pointer items-center gap-1.5 border-l border-white/15 px-3 py-2 font-mono text-[11px] font-bold uppercase ${
                     viewMode === 'individual'
-                      ? 'alu-brushed text-carbon'
+                      ? 'alu-brushed text-[#0B0C0E]'
                       : 'text-[#B8BCC2] hover:text-white'
                   }`}
                 >
@@ -454,7 +474,7 @@ export function Collection() {
                   setPage(1);
                 }}
                 aria-label="Trier l'inventaire"
-                className="cursor-pointer border-2 border-carbon bg-[#EAE8E2] px-3 py-2 font-mono text-xs font-bold uppercase focus:outline-none"
+                className="cursor-pointer border border-white/20 bg-[#0B0C10] px-3 py-2 font-mono text-xs font-bold text-[#EAE6DC] uppercase focus:border-[#FF4D00] focus:outline-none"
               >
                 <option value="recent">Tri : Plus récentes</option>
                 <option value="rarity">Tri : Rareté</option>
@@ -465,7 +485,7 @@ export function Collection() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 border-t border-carbon/20 pt-3 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-3 lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 font-mono text-[10px] font-bold text-concrete uppercase">
                 CATÉGORIE :
@@ -478,10 +498,10 @@ export function Collection() {
                     setSelectedCategory(cat);
                     setPage(1);
                   }}
-                  className={`cursor-pointer border border-carbon px-2.5 py-1 font-mono text-[11px] font-bold uppercase ${
+                  className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] font-bold uppercase ${
                     selectedCategory === cat
-                      ? 'bg-carbon text-[#D6D3CB]'
-                      : 'bg-[#D6D3CB] text-carbon hover:bg-[#C6C3BA]'
+                      ? 'border-[#EAE6DC] bg-[#EAE6DC] text-[#0B0C0E]'
+                      : 'border-white/15 bg-[#0D0F13] text-[#C8C4BA] hover:border-white/35 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -501,10 +521,10 @@ export function Collection() {
                     setSelectedRarity(rar);
                     setPage(1);
                   }}
-                  className={`cursor-pointer border border-carbon px-2.5 py-1 font-mono text-[11px] font-bold uppercase ${
+                  className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] font-bold uppercase ${
                     selectedRarity === rar
-                      ? 'bg-carbon text-[#D6D3CB]'
-                      : 'bg-[#D6D3CB] text-carbon hover:bg-[#C6C3BA]'
+                      ? 'border-[#FF4D00] bg-[#FF4D00] text-white'
+                      : 'border-white/15 bg-[#0D0F13] text-[#C8C4BA] hover:border-white/35 hover:text-white'
                   }`}
                 >
                   {rar === 'TOUTES' ? 'TOUTES' : getRarityDisplayLabel(rar)}
@@ -526,36 +546,36 @@ export function Collection() {
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-[368px] w-[262px] animate-pulse rounded-[12px] border-2 border-carbon bg-concrete/20 p-3 shadow-brutal"
+                className="h-[374px] w-[268px] animate-pulse border border-white/15 bg-white/5 p-3"
               />
             ))}
           </div>
         ) : userCards.length === 0 ? (
-          <div className="border-2 border-carbon bg-[#DFDDD6] p-12 text-center shadow-brutal">
-            <h2 className="font-display text-3xl font-bold uppercase">
-              TON STOCK EST ENCORE VIDE
+          <div className="hangar-panel p-12 text-center">
+            <h2 className="font-display text-3xl font-bold text-white uppercase">
+              TON COFFRE EST ENCORE VIDE
             </h2>
             <p className="mx-auto mt-2 max-w-md font-mono text-xs text-concrete">
               Ouvre ton premier sachet aluminium brut pour obtenir 5 cartes
               numérotées parmi les 500 références !
             </p>
             <Link
-              to="/open"
-              className="alu-brushed mt-6 inline-flex items-center gap-2 border-2 border-carbon px-6 py-3.5 font-mono text-xs font-bold text-carbon uppercase shadow-brutal-sm"
+              to="/"
+              className="alu-brushed mt-6 inline-flex items-center gap-2 border border-black px-6 py-3.5 font-mono text-xs font-bold text-[#0B0C0E] uppercase shadow-brutal-sm"
             >
               <PackageOpen className="h-4 w-4" />
               Ouvrir mon premier sachet
             </Link>
           </div>
         ) : filteredRawCards.length === 0 ? (
-          <div className="border-2 border-carbon bg-[#DFDDD6] p-10 text-center shadow-brutal">
-            <h3 className="font-display text-2xl font-bold uppercase">
+          <div className="hangar-panel p-10 text-center">
+            <h3 className="font-display text-2xl font-bold text-white uppercase">
               AUCUNE CARTE CORRESPONDANTE
             </h3>
             <button
               type="button"
               onClick={resetFilters}
-              className="alu-brushed mt-4 cursor-pointer border-2 border-carbon px-4 py-2 font-mono text-xs font-bold text-carbon uppercase"
+              className="alu-brushed mt-4 cursor-pointer border border-black px-4 py-2 font-mono text-xs font-bold text-[#0B0C0E] uppercase"
             >
               Réinitialiser les filtres
             </button>
@@ -661,7 +681,7 @@ export function Collection() {
 
             {/* Pagination si > 24 cartes */}
             {totalPages > 1 && (
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-2 border-carbon bg-[#DFDDD6] p-3 font-mono text-xs font-bold">
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#12141A] p-3.5 font-mono text-xs font-bold">
                 <span className="text-concrete">
                   PAGE {safePage} / {totalPages} ({activeTotalCount} RÉSULTATS)
                 </span>
@@ -673,7 +693,7 @@ export function Collection() {
                       setPage((p) => Math.max(1, p - 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1 border-2 border-carbon bg-[#EAE8E2] px-3 py-1.5 uppercase disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex cursor-pointer items-center gap-1 border border-white/20 bg-[#1B1F27] px-3 py-1.5 text-[#EAE6DC] uppercase hover:border-[#FF4D00] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     Préc.
@@ -685,7 +705,7 @@ export function Collection() {
                       setPage((p) => Math.min(totalPages, p + 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1 border-2 border-carbon bg-[#EAE8E2] px-3 py-1.5 uppercase disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex cursor-pointer items-center gap-1 border border-white/20 bg-[#1B1F27] px-3 py-1.5 text-[#EAE6DC] uppercase hover:border-[#FF4D00] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Suiv.
                     <ChevronRight className="h-4 w-4" />

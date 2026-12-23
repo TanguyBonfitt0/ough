@@ -52,43 +52,66 @@ export interface FactoryStageMeta {
   stageTitle: string;
   materialSpec: string;
   qcStatus: string;
+  luxuryIndex: string;
+  thicknessPx: number;
+  weightGrams: string;
 }
 
 export const FACTORY_STAGE_META: Record<Rarity, FactoryStageMeta> = {
   COMMUN: {
     stepNumber: '01',
-    shortStep: 'ÉTAPE 01 // SORTIE PRESSE',
-    stageTitle: 'Carton Brut & Épreuve Non Découpée',
-    materialSpec: 'Carton Kraft recyclé #D6C7B2 (traits de coupe visibles)',
-    qcStatus: 'ÉPREUVE BRUTE // NON DÉCOUPÉE',
+    shortStep: '01 // REBUT CARTON',
+    stageTitle: 'Chute de Carton Kraft & Tampon Brut',
+    materialSpec:
+      'Carton recyclé brut 280g, ruban adhésif d’atelier, encre tamponnée, traits de coupe non massicotés',
+    qcStatus: 'PRÉCAIRE // CHUTE DE SOL NON TRIÉE',
+    luxuryIndex: 'MATIÈRE PRÉCAIRE',
+    thicknessPx: 4,
+    weightGrams: '3.2G',
   },
   RARE: {
     stepNumber: '02',
-    shortStep: 'ÉTAPE 02 // OFFSET & QC',
-    stageTitle: 'Impression Offset & Contrôle Qualité',
-    materialSpec: 'Papier mat industriel #F5F3EC (découpe nette 2px)',
+    shortStep: '02 // OFFSET CAL.',
+    stageTitle: 'Tirage Offset Archival & Découpe Massicot',
+    materialSpec:
+      'Papier coton technique 400g, calibration CMJN de précision, découpe industrielle nette',
     qcStatus: 'QC PASSED // CALIBRATION CMJN OK',
+    luxuryIndex: 'STANDARD USINE',
+    thicknessPx: 5,
+    weightGrams: '5.8G',
   },
   EPIQUE: {
     stepNumber: '03',
-    shortStep: 'ÉTAPE 03 // ATELIER MÉTAL',
-    stageTitle: 'Finition Atelier, Vernis Sélectif & Acier',
-    materialSpec: 'Châssis acier anodisé brossé #181A1F + rivets coins',
-    qcStatus: 'PROTOTYPE AVANCÉ // VERNIS SÉLECTIF',
+    shortStep: '03 // ACIER USINÉ',
+    stageTitle: 'Châssis Acier Laminé Riveté & Vernis Sélectif',
+    materialSpec:
+      'Plaque acier anodisé brossé 1.4mm, 4 rivets hexagonaux usinés, matricule frappé à froid',
+    qcStatus: 'ATELIER MÉTAL // CHÂSSIS RIVETÉ',
+    luxuryIndex: 'INGÉNIERIE LOURDE',
+    thicknessPx: 7,
+    weightGrams: '28.5G',
   },
   LEGENDAIRE: {
     stepNumber: '04',
-    shortStep: 'ÉTAPE 04 // HOLO PRESTIGE',
-    stageTitle: 'Traitement Holographique & Gravure Laser',
-    materialSpec: 'Châssis carbone #0E0F12 + prisme holographique #C6FF00',
-    qcStatus: 'CERTIFIED GRAIL // SÉRIE GRAVÉE LASER',
+    shortStep: '04 // CARBONE & OR',
+    stageTitle: 'Carbone Forgé Aérospatial & Feuille d’Or 24K',
+    materialSpec:
+      'Composite carbone forgé marbré, éclats d’or 24K, prisme holographique et gravure laser',
+    qcStatus: 'CERTIFIED GRAIL // HAUTE MANUFACTURE',
+    luxuryIndex: 'LUXE FORGÉ',
+    thicknessPx: 9,
+    weightGrams: '42.0G',
   },
   MYTHIQUE: {
     stepNumber: '05',
-    shortStep: 'ÉTAPE 05 // MASTER 1/1',
-    stageTitle: 'Le Master / L’Archétype Scellé (1/1)',
-    materialSpec: 'Boîtier Slab Verre & Obsidienne + Chrome / Or-Acide pur',
+    shortStep: '05 // MONOLITHE 1/1',
+    stageTitle: 'Monolithe Obsidienne, Or Fondu & Coffre Verre 1/1',
+    materialSpec:
+      'Boîtier Slab blindé verre gravé, obsidienne veinée or 24K pur, pièce unique numérotée 1/1',
     qcStatus: 'MASTER 1/1 // ARCHÉTYPE MUSÉE SCELLÉ',
+    luxuryIndex: 'HAUTE JOAILLERIE 1/1',
+    thicknessPx: 12,
+    weightGrams: '118.0G',
   },
 };
 

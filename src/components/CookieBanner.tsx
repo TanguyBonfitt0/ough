@@ -47,7 +47,7 @@ export function CookieBanner() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-4xl border-2 border-carbon bg-[#16181B] p-4 text-[#D6D3CB] shadow-[6px_6px_0px_0px_#0B0C0E] sm:p-5"
+            className="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-4xl border border-white/20 bg-[#101216]/96 p-4 text-[#EAE6DC] shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-md sm:p-5"
           >
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div className="space-y-1.5">
@@ -120,36 +120,37 @@ export function CookieBanner() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl border-2 border-carbon bg-[#D6D3CB] text-carbon shadow-brutal-lg"
+              className="w-full max-w-xl border border-white/20 bg-[#111317] text-[#EAE6DC] shadow-[0_28px_80px_rgba(0,0,0,0.9)]"
             >
-              <div className="flex items-center justify-between border-b-2 border-carbon bg-[#16181B] px-5 py-3.5 text-[#D6D3CB]">
+              <div className="hazard-stripe-micro h-1.5 w-full" />
+              <div className="flex items-center justify-between border-b border-white/15 bg-[#0A0B0E] px-5 py-3.5 text-[#EAE6DC]">
                 <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase">
-                  <ShieldCheck className="h-4 w-4" />
+                  <ShieldCheck className="h-4 w-4 text-[#C6FF00]" />
                   <span>GESTIONNAIRE DE CONSENTEMENT // CNIL</span>
                 </div>
                 <button
                   type="button"
                   onClick={closeModal}
                   aria-label="Fermer"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center border border-concrete/40 bg-[#23262B] text-[#D6D3CB] hover:bg-signal hover:text-white"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/20 bg-[#171A21] text-[#EAE6DC] hover:bg-[#FF4D00] hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="space-y-4 p-6">
-                <p className="font-mono text-xs leading-relaxed text-carbon/80">
+                <p className="font-mono text-xs leading-relaxed text-[#B8BCC6]">
                   Choisis finement les stockages locaux autorisés sur ton
                   appareil. Tes choix sont conservés 6 mois maximum conformément
                   aux lignes directrices de la CNIL.
                 </p>
 
                 {/* 1. Strictement nécessaire (verrouillé) */}
-                <div className="border-2 border-carbon bg-[#DFDDD6] p-4">
+                <div className="border border-white/15 bg-[#161920] p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase">
-                        <Lock className="h-3.5 w-3.5" />
+                      <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-white uppercase">
+                        <Lock className="h-3.5 w-3.5 text-[#FF4D00]" />
                         1. Strictement nécessaires (Sécurité & Auth)
                       </div>
                       <p className="mt-1 text-xs text-concrete">
@@ -158,16 +159,16 @@ export function CookieBanner() {
                         consentement (Art. 82 Loi Informatique et Libertés).
                       </p>
                     </div>
-                    <span className="shrink-0 border border-carbon bg-carbon px-2 py-1 font-mono text-[10px] font-bold text-[#D6D3CB] uppercase">
+                    <span className="shrink-0 border border-white/20 bg-[#0A0B0E] px-2 py-1 font-mono text-[10px] font-bold text-[#C6FF00] uppercase">
                       TOUJOURS ACTIF
                     </span>
                   </div>
                 </div>
 
                 {/* 2. Préférences d'interface */}
-                <label className="flex cursor-pointer items-start justify-between gap-4 border-2 border-carbon bg-[#DFDDD6] p-4">
+                <label className="flex cursor-pointer items-start justify-between gap-4 border border-white/15 bg-[#161920] p-4">
                   <div>
-                    <div className="font-mono text-xs font-bold uppercase">
+                    <div className="font-mono text-xs font-bold text-white uppercase">
                       2. Préférences d’interface locales (Optionnel)
                     </div>
                     <p className="mt-1 text-xs text-concrete">
@@ -180,14 +181,14 @@ export function CookieBanner() {
                     type="checkbox"
                     checked={draftPreferences}
                     onChange={(e) => setDraftPreferences(e.target.checked)}
-                    className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#141517]"
+                    className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#FF4D00]"
                   />
                 </label>
 
                 {/* 3. Diagnostics locaux de performance */}
-                <label className="flex cursor-pointer items-start justify-between gap-4 border-2 border-carbon bg-[#DFDDD6] p-4">
+                <label className="flex cursor-pointer items-start justify-between gap-4 border border-white/15 bg-[#161920] p-4">
                   <div>
-                    <div className="font-mono text-xs font-bold uppercase">
+                    <div className="font-mono text-xs font-bold text-white uppercase">
                       3. Diagnostics de performance locaux (Optionnel)
                     </div>
                     <p className="mt-1 text-xs text-concrete">
@@ -199,15 +200,15 @@ export function CookieBanner() {
                     type="checkbox"
                     checked={draftDiagnostics}
                     onChange={(e) => setDraftDiagnostics(e.target.checked)}
-                    className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#141517]"
+                    className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#FF4D00]"
                   />
                 </label>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-carbon/25 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-4">
                   <button
                     type="button"
                     onClick={rejectAll}
-                    className="cursor-pointer border-2 border-carbon bg-[#CECBC2] px-3.5 py-2 font-mono text-xs font-bold text-carbon uppercase hover:bg-[#BFBCB3]"
+                    className="cursor-pointer border border-white/20 bg-[#1B1F27] px-3.5 py-2 font-mono text-xs font-bold text-[#EAE6DC] uppercase hover:border-white/50"
                   >
                     Tout refuser
                   </button>
@@ -221,14 +222,14 @@ export function CookieBanner() {
                           localDiagnostics: draftDiagnostics,
                         })
                       }
-                      className="cursor-pointer border-2 border-carbon bg-carbon px-4 py-2 font-mono text-xs font-bold text-[#D6D3CB] uppercase"
+                      className="cursor-pointer border border-white/25 bg-[#0A0B0E] px-4 py-2 font-mono text-xs font-bold text-white uppercase hover:border-[#FF4D00]"
                     >
                       Enregistrer mes choix
                     </button>
                     <button
                       type="button"
                       onClick={acceptAll}
-                      className="alu-brushed cursor-pointer border-2 border-carbon px-4 py-2 font-mono text-xs font-bold text-carbon uppercase"
+                      className="alu-brushed cursor-pointer border border-black px-4 py-2 font-mono text-xs font-bold text-[#0B0C0E] uppercase"
                     >
                       Tout accepter
                     </button>

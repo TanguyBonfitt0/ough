@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 
-export type AppRoute = '/' | '/open' | '/collection' | '/catalog' | '/privacy';
+export type AppRoute = '/' | '/open' | '/collection' | '/privacy';
 
 interface RouterContextValue {
   path: string;
