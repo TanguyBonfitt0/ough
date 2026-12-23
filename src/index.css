@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-carbon: #111215;
+  --color-paper: #F5F3EC;
+  --color-acid: #C6FF00;
+  --color-signal: #FF4500;
+  --color-concrete: #7A7E85;
+
+  --font-display: "Clash Display", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --shadow-brutal: 4px 4px 0px 0px #111215;
+  --shadow-brutal-acid: 4px 4px 0px 0px #C6FF00;
+}
