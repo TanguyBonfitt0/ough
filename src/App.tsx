@@ -1,122 +1,78 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { lazy, Suspense } from 'react';
+import { RouterProvider, useRouter } from './lib/router';
+import { AuthProvider } from './context/AuthContext';
+import { ConsentProvider } from './context/ConsentContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { AuthModal } from './components/AuthModal';
+import { CookieBanner } from './components/CookieBanner';
 
-function App() {
-  const [count, setCount] = useState(0)
+// Chargement à la demande (code splitting par route)
+const Home = lazy(() =>
+  import('./pages/Home').then((m) => ({ default: m.Home }))
+);
+const OpenPack = lazy(() =>
+  import('./pages/OpenPack').then((m) => ({ default: m.OpenPack }))
+);
+const Collection = lazy(() =>
+  import('./pages/Collection').then((m) => ({ default: m.Collection }))
+);
+const Catalog = lazy(() =>
+  import('./pages/Catalog').then((m) => ({ default: m.Catalog }))
+);
+const PrivacyCenter = lazy(() =>
+  import('./pages/PrivacyCenter').then((m) => ({ default: m.PrivacyCenter }))
+);
 
+function RouteFallback() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div className="flex min-h-[60vh] items-center justify-center bg-paper-grain px-4">
+      <div className="border-2 border-carbon bg-[#DFDDD6] px-6 py-4 font-mono text-xs font-bold text-carbon uppercase shadow-brutal-sm">
+        CHARGEMENT DU MODULE...
+      </div>
+    </div>
+  );
 }
 
-export default App
+function AppRoutes() {
+  const { path } = useRouter();
+
+  switch (path) {
+    case '/open':
+      return <OpenPack />;
+    case '/collection':
+      return <Collection />;
+    case '/catalog':
+      return <Catalog />;
+    case '/privacy':
+      return <PrivacyCenter />;
+    case '/':
+    default:
+      return <Home />;
+  }
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <ConsentProvider>
+        <RouterProvider>
+          <AuthProvider>
+            <div className="flex min-h-screen flex-col bg-paper text-carbon">
+              <Navbar />
+              <main className="flex-1">
+                <Suspense fallback={<RouteFallback />}>
+                  <AppRoutes />
+                </Suspense>
+              </main>
+              <Footer />
+              <AuthModal />
+              <CookieBanner />
+            </div>
+          </AuthProvider>
+        </RouterProvider>
+      </ConsentProvider>
+    </ErrorBoundary>
+  );
+}

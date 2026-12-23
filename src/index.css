@@ -1,16 +1,279 @@
 @import "tailwindcss";
 
 @theme {
+  /* Palette industrielle & chaîne de production OUGH */
   --color-carbon: #111215;
-  --color-paper: #F5F3EC;
+  --color-paper: #D6D3CB;
+  --color-kraft: #CCBFA9;
+  --color-offset: #F5F3EC;
   --color-acid: #C6FF00;
   --color-signal: #FF4500;
-  --color-concrete: #7A7E85;
+  --color-concrete: #6E7278;
 
   --font-display: "Clash Display", sans-serif;
   --font-sans: "Satoshi", sans-serif;
   --font-mono: "Space Mono", monospace;
 
   --shadow-brutal: 4px 4px 0px 0px #111215;
+  --shadow-brutal-sm: 2px 2px 0px 0px #111215;
+  --shadow-brutal-lg: 8px 8px 0px 0px #111215;
   --shadow-brutal-acid: 4px 4px 0px 0px #C6FF00;
+  --shadow-brutal-signal: 4px 4px 0px 0px #FF4500;
+  --shadow-brutal-paper: 4px 4px 0px 0px #F5F3EC;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #D6D3CB;
+    color: #111215;
+    overflow-x: hidden;
+  }
+}
+
+/* Fond général béton d'atelier */
+.bg-paper-grain {
+  background-color: #D6D3CB;
+  background-image:
+    radial-gradient(rgba(17, 18, 21, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.04) 100%);
+  background-size: 16px 16px, 100% 100%;
+}
+
+/* Fond sombre poste d'usine */
+.bg-carbon-grid {
+  background-color: #14161A;
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 236, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 236, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 50% 35%, #22252C 0%, #0E0F12 75%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+}
+
+/* Aluminium brossé brut (UI & plaques) */
+.alu-brushed {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      rgba(0, 0, 0, 0.05) 1px,
+      rgba(0, 0, 0, 0.05) 2px
+    ),
+    linear-gradient(
+      135deg,
+      #b6bbc2 0%,
+      #e3e6ea 26%,
+      #9ba1a9 48%,
+      #d8dce1 72%,
+      #8b9199 100%
+    );
+}
+
+.woven-label {
+  background-color: #C9C6BE;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(17, 18, 21, 0.07) 0px,
+    rgba(17, 18, 21, 0.07) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* =========================================================
+   SYSTÈME D'ÉVOLUTION USINE — LES 5 ÉTAPES DE FABRICATION
+   ========================================================= */
+
+/* ÉTAPE 01 (COMMUN) : Carton Kraft brut recyclé non découpé + fibres */
+.stage1-kraft {
+  background-color: #CEBFA8;
+  background-image:
+    radial-gradient(rgba(58, 46, 33, 0.14) 1px, transparent 0),
+    radial-gradient(rgba(255, 250, 240, 0.18) 1px, transparent 0),
+    repeating-linear-gradient(
+      -18deg,
+      rgba(68, 53, 36, 0.035) 0px,
+      rgba(68, 53, 36, 0.035) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(160deg, #D6C7B2 0%, #C6B69E 55%, #BCA98E 100%);
+  background-size: 11px 11px, 17px 17px, 100% 100%, 100% 100%;
+  background-position: 0 0, 5px 7px, 0 0, 0 0;
+}
+
+/* Trame risographie / épreuve presse sur l'image Étape 01 */
+.stage1-riso-grain {
+  background-image: radial-gradient(rgba(17, 18, 21, 0.22) 0.85px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* ÉTAPE 02 (RARE) : Papier mat industriel propre (#F5F3EC) découpé net */
+.stage2-offset-paper {
+  background-color: #F5F3EC;
+  background-image: radial-gradient(rgba(17, 18, 21, 0.035) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+/* ÉTAPE 03 (EPIQUE) : Acier anodisé sombre brossé (#181A1F) */
+.stage3-anodized-steel {
+  background-color: #181A1F;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      rgba(0, 0, 0, 0.08) 1px,
+      rgba(0, 0, 0, 0.08) 3px
+    ),
+    linear-gradient(145deg, #252830 0%, #16181D 48%, #20242C 100%);
+}
+
+/* Vernis sélectif diagonal (balayage net au survol — Étape 03) */
+.stage3-spot-varnish {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.04) 36%,
+    rgba(255, 255, 255, 0.36) 47%,
+    rgba(196, 181, 253, 0.24) 51%,
+    rgba(255, 255, 255, 0.05) 56%,
+    transparent 72%
+  );
+  transform: translateX(-125%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .stage3-spot-varnish {
+  transform: translateX(125%);
+}
+
+/* ÉTAPE 04 (LEGENDAIRE) : Châssis Carbone Prestige (#0E0F12) */
+.stage4-carbon-weave {
+  background-color: #0E0F12;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(160deg, #16181D 0%, #0B0C0F 65%, #15181E 100%);
+  background-size: 8px 8px, 8px 8px, 100% 100%;
+}
+
+/* Sticker holographique de sécurité CERTIFIED GRAIL */
+.stage4-holo-sticker {
+  background: conic-gradient(
+    from 45deg,
+    #c6ff00,
+    #38bdf8,
+    #e879f9,
+    #fde047,
+    #4ade80,
+    #818cf8,
+    #c6ff00
+  );
+  animation: holoStickerShift 5s linear infinite;
+}
+
+@keyframes holoStickerShift {
+  0% {
+    filter: hue-rotate(0deg) contrast(1.08);
+  }
+  100% {
+    filter: hue-rotate(360deg) contrast(1.08);
+  }
+}
+
+/* ÉTAPE 05 (MYTHIQUE) : Bordure Chrome liquide / Or-Acide iridescente en continu */
+@property --mythic-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.stage5-mythic-rim {
+  background: conic-gradient(
+    from var(--mythic-angle),
+    #C6FF00 0%,
+    #FDE047 16%,
+    #FFFFFF 28%,
+    #38BDF8 44%,
+    #E879F9 60%,
+    #FACC15 78%,
+    #FFFFFF 90%,
+    #C6FF00 100%
+  );
+  animation: mythicAngleSpin 4.5s linear infinite;
+}
+
+@keyframes mythicAngleSpin {
+  to {
+    --mythic-angle: 360deg;
+  }
+}
+
+/* Boîtier Slab Verre Gravé / Obsidienne (Étape 05) */
+.stage5-obsidian-slab {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(198, 255, 0, 0.14), transparent 58%),
+    linear-gradient(165deg, #16181F 0%, #090A0D 52%, #13151C 100%);
+}
+
+/* Reflet fluide permanent traversant le boîtier Mythique */
+.stage5-liquid-sheen {
+  background: linear-gradient(
+    120deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(253, 224, 71, 0.22) 48%,
+    rgba(198, 255, 0, 0.18) 53%,
+    transparent 74%
+  );
+  background-size: 220% 220%;
+  animation: liquidSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes liquidSweep {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+/* Utilitaires 3D pour retournement de cartes */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
